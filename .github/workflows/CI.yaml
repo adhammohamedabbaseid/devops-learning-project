@@ -44,6 +44,8 @@ jobs:
           black --check .
         working-directory: ./backend
       - name: run tests
+        env:
+            LOG_DIR: /tmp/app-logs
         run: pytest -v
         working-directory: ./backend
         
