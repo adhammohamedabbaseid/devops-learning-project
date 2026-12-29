@@ -1,4 +1,4 @@
-name : CI workflow
+name: CI workflow
 run-name: trigger by ${{github.event_name}} event by ${{github.actor}}
 on:
   pull_request:
@@ -6,14 +6,15 @@ on:
       - main
   push:
     branches:
+      - main
       - develop
 jobs:
   ci-frontend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
         name: clone the repo
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
       - name: install dependencies
