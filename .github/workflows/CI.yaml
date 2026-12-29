@@ -1,0 +1,27 @@
+name : CI workflow
+run-name: trigger by ${{github.event_name}} event by ${{github.actor}}
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - develop
+jobs:
+  ci-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        name: clone the repo
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+      - name: install dependencies
+        run: npm ci
+        working-directory: ./frontend
+      - name: run linting
+        run: npm run lint
+        working-directory: ./frontend
+      - name: run tests
+        run: npm test
+        working-directory: ./frontend

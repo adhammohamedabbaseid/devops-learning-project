@@ -1,0 +1,2 @@
+FROM node:27.0.0-alpha.0.5.0-trixie-slim
+WORKDIR /app
