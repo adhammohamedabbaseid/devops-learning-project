@@ -46,4 +46,3 @@ jobs:
       - name: run tests
         run: pytest -v
         working-directory: ./backend
-
